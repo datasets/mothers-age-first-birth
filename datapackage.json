@@ -159,7 +159,15 @@
               },
               "x": {
                 "aggregate": "min",
-                "field": "age"
+                "field": "age",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    24,
+                    33
+                  ],
+                  "zero": false
+                }
               },
               "x2": {
                 "aggregate": "max",
@@ -190,7 +198,8 @@
                   "domain": [
                     24,
                     33
-                  ]
+                  ],
+                  "zero": false
                 },
                 "axis": {
                   "title": "Mean age at first birth (years)"
