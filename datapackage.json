@@ -179,7 +179,7 @@
             "mark": {
               "type": "point",
               "filled": true,
-              "size": 70
+              "size": 60
             },
             "encoding": {
               "y": {
@@ -210,9 +210,13 @@
                 "type": "nominal",
                 "title": null,
                 "scale": {
+                  "domain": [
+                    "2013",
+                    "Latest year"
+                  ],
                   "range": [
-                    "#9ca3af",
-                    "#c2410c"
+                    "#8b929d",
+                    "#111827"
                   ]
                 }
               },
