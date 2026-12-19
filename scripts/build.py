@@ -20,7 +20,7 @@ GEO = {
     "PL": "Poland", "PT": "Portugal", "RO": "Romania", "RS": "Serbia", "SE": "Sweden", "SI": "Slovenia",
     "SK": "Slovakia", "TR": "Türkiye", "UK": "United Kingdom", "XK": "Kosovo",
 }
-SKIP = {"EU27_2007", "EU28", "EA20", "EA21", "EFTA", "DE_TOT", "FX"}  # older aggregates and duplicate German/French series
+SKIP = {"EU27_2007", "EU28", "EA20", "EA21", "EFTA", "DE_TOT", "FX"}  # older aggregates; DE_TOT duplicates DE, FX (metropolitan France, 1998-2006) overlaps FR
 FLAGS = {"b": "break in series", "e": "estimated", "p": "provisional"}
 
 

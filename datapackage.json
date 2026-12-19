@@ -121,6 +121,9 @@
                 "field": "yr",
                 "as": "latest"
               }
+            ],
+            "groupby": [
+              "geo_code"
             ]
           },
           {
@@ -131,7 +134,7 @@
             "as": "age"
           },
           {
-            "calculate": "datum.yr == 2013 ? '2013' : 'Latest (' + datum.latest + ')'",
+            "calculate": "datum.yr == 2013 ? '2013' : 'Latest year'",
             "as": "Year"
           }
         ],

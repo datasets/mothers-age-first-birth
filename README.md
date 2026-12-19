@@ -1,4 +1,4 @@
-Women in the EU had their first child at 29.9 on average in 2024, a year later than in 2013 (28.8), and the age rose in every one of the 27 member states over that time. Italy has the oldest first-time mothers (31.9), followed by Luxembourg, Spain and Ireland; Bulgaria (26.9) and Romania (27.2) the youngest. This dataset gives the mean age of women at the birth of their first child in European countries, from 1968 in Denmark and from the 1980s or 1990s in most others, from Eurostat.
+Women in the EU had their first child at 29.9 on average in 2024, a year later than in 2013 (28.8), and the age rose in every one of the 27 member states over that time. Italy has the oldest first-time mothers (31.9), followed by Luxembourg, Spain, Greece and Ireland; Bulgaria (26.9) and Romania (27.2) the youngest. This dataset gives the mean age of women at the birth of their first child in European countries, from 1968 in Denmark and from the 1980s or 1990s in most others, from Eurostat.
 
 ## What stands out
 
@@ -10,7 +10,7 @@ Women in the EU had their first child at 29.9 on average in 2024, a year later t
 
 - `data/mothers-age-first-birth.csv`: one row per country per year: the mean age of women at the birth of their first child, with Eurostat's notes on breaks in the series, estimates and provisional figures. It covers the EU, its 27 members, and other European countries where Eurostat has figures; series start in different years.
 
-The mean age is calculated from births by the mother's age and birth order. A rising age at first birth usually goes with fewer children per woman, but this file has the age only.
+The mean age is calculated from births by the mother's age and birth order. The latest figures for some countries and the EU are estimated or provisional. A rising age at first birth usually goes with fewer children per woman, but this file has the age only.
 
 ## Source and licence
 
