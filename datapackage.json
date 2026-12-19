@@ -1,0 +1,231 @@
+{
+  "name": "mothers-age-first-birth",
+  "title": "Mothers' Average Age at First Birth in European Countries",
+  "description": "Women in the EU had their first child at 29.9 on average in 2024, a year later than in 2013, and the age rose in every one of the 27 countries; Italy (31.9) is oldest and Bulgaria (26.9) youngest. The mean age of women at the birth of their first child in European countries, from 1968 in Denmark and the 1980s and 1990s in most others, from Eurostat. Updated annually.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Fertility indicators (demo_find): mean age of women at birth of first child",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/demo_find/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "mothers-age-first-birth",
+      "path": "data/mothers-age-first-birth.csv",
+      "title": "Mean age of women at the birth of their first child, by country",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "geo_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "geo_code",
+            "type": "string",
+            "description": "Eurostat geography code (EL is Greece; EU27_2020 the EU of 27)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area name."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "mean_age",
+            "type": "number",
+            "description": "Mean age of women at the birth of their first child, years."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Eurostat's flags: break in series, estimated, provisional."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "then-now",
+      "title": "In every EU country, women now have their first child later than in 2013",
+      "description": "Mean age of women at the birth of their first child, 2013 and the latest year, EU countries (Eurostat).",
+      "resources": [
+        "mothers-age-first-birth"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 560,
+        "transform": [
+          {
+            "filter": {
+              "field": "geo_code",
+              "oneOf": [
+                "AT",
+                "BE",
+                "BG",
+                "CY",
+                "CZ",
+                "DE",
+                "DK",
+                "EE",
+                "EL",
+                "ES",
+                "FI",
+                "FR",
+                "HR",
+                "HU",
+                "IE",
+                "IT",
+                "LT",
+                "LU",
+                "LV",
+                "MT",
+                "NL",
+                "PL",
+                "PT",
+                "RO",
+                "SE",
+                "SI",
+                "SK"
+              ]
+            }
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "latest"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr == 2013 || datum.yr == datum.latest"
+          },
+          {
+            "calculate": "toNumber(datum.mean_age)",
+            "as": "age"
+          },
+          {
+            "calculate": "datum.yr == 2013 ? '2013' : 'Latest (' + datum.latest + ')'",
+            "as": "Year"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#d1d5db"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "age",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": null
+                }
+              },
+              "x": {
+                "aggregate": "min",
+                "field": "age"
+              },
+              "x2": {
+                "aggregate": "max",
+                "field": "age"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 70
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "age",
+                  "op": "max",
+                  "order": "descending"
+                }
+              },
+              "x": {
+                "field": "age",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    24,
+                    33
+                  ]
+                },
+                "axis": {
+                  "title": "Mean age at first birth (years)"
+                }
+              },
+              "color": {
+                "field": "Year",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "range": [
+                    "#9ca3af",
+                    "#c2410c"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "age",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "Mean age"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
