@@ -1,4 +1,4 @@
-Women in the EU had their first child at 29.9 on average in 2024, a year later than in 2013 (28.8), and the age rose in every one of the 27 member states over that time. Italy has the oldest first-time mothers (31.9), followed by Luxembourg, Spain, Greece and Ireland; Bulgaria (26.9) and Romania (27.2) the youngest. This dataset gives the mean age of women at the birth of their first child in European countries, from 1968 in Denmark and from the 1980s or 1990s in most others, from Eurostat.
+Women in the EU had their first child at 29.9 on average in 2024, a year later than in 2013 (28.8), and the age rose in every one of the 27 member states over that time. Within the EU, Italy has the oldest first-time mothers (31.9), followed by Luxembourg, Spain, Greece and Ireland; Bulgaria (26.9) and Romania (27.2) have the youngest. This dataset gives the mean age of women at the birth of their first child in European countries, from 1968 in Denmark and from the 1980s or 1990s in most others, from Eurostat.
 
 ## What stands out
 
@@ -14,7 +14,7 @@ The mean age is calculated from births by the mother's age and birth order. The 
 
 ## Source and licence
 
-Eurostat, [Fertility indicators (demo_find)](https://ec.europa.eu/eurostat/databrowser/view/demo_find/default/table), indicator "mean age of women at birth of first child", via the Eurostat dissemination API. Eurostat data may be reused free of charge with acknowledgement of the source, under CC BY 4.0 ([copyright notice](https://ec.europa.eu/eurostat/web/main/help/copyright-notice)); this package is also CC BY 4.0. Please credit Eurostat.
+Eurostat, [Fertility indicators (demo_find)](https://ec.europa.eu/eurostat/databrowser/view/demo_find/default/table), indicator "mean age of women at birth of first child", via the Eurostat dissemination API. Eurostat data may be reused free of charge with acknowledgement of the source, under CC BY 4.0 ([copyright notice](https://ec.europa.eu/eurostat/web/main/help/copyright-notice)); this package is also CC BY 4.0. Please credit Eurostat. One exception: Eurostat's notice says data for countries outside the EU, the European Free Trade Association and the official candidates may not be reused for commercial purposes. Here that means the United Kingdom, Armenia, Azerbaijan, Belarus, Kosovo and San Marino.
 
 ## Upkeep
 
